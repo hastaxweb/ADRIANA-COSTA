@@ -1,0 +1,2292 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HASTAX - Catálogo Online</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+      background: #f4f6f5;
+      color: #1f2421;
+      padding-bottom: 90px;
+    }
+    /* CABEÇALHO ESTILO MARKETPLACE */
+    header.topo-ml {
+      background: linear-gradient(180deg, #176b45 0%, #125838 100%);
+      color: white;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
+      position: sticky;
+      top: 0;
+      z-index: 900;
+    }
+    .topo-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 18px 10px;
+    }
+    /* LINHA SUPERIOR: LOGO + BUSCA + SELO DESTAQUE */
+    .topo-linha-superior {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 20px;
+    }
+    .marca-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: white;
+      cursor: pointer;
+    }
+    .logo {
+      width: 48px;
+      height: 44px;
+      object-fit: contain;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 4px;
+    }
+    .marca-texto h1 {
+      margin: 0;
+      font-size: 23px;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      line-height: 1;
+    }
+    .marca-texto span {
+      display: block;
+      font-size: 10px;
+      color: #cde6d7;
+      letter-spacing: 0.5px;
+      margin-top: 3px;
+      font-weight: 600;
+    }
+    /* BARRA DE BUSCA NO TOPO */
+    .busca-wrapper {
+      position: relative;
+      width: 100%;
+    }
+    .busca {
+      width: 100%;
+      height: 42px;
+      padding: 0 82px 0 16px;
+      font-size: 15px;
+      border: none;
+      border-radius: 6px;
+      background: #ffffff;
+      color: #1f2421;
+      outline: none;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+    .busca::placeholder {
+      color: #8a948e;
+    }
+    .busca:focus {
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.35);
+    }
+    .limpar-busca {
+      position: absolute;
+      right: 46px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      width: 26px;
+      height: 26px;
+      font-size: 15px;
+      font-weight: bold;
+      color: #666;
+      cursor: pointer;
+      display: none;
+    }
+    .btn-lupa {
+      position: absolute;
+      right: 0;
+      top: 0;
+      height: 42px;
+      width: 44px;
+      border: none;
+      border-left: 1px solid #e6ece8;
+      background: transparent;
+      color: #55635b;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 0 6px 6px 0;
+    }
+    .btn-lupa:hover {
+      background: #f4f7f5;
+      color: #176b45;
+    }
+    /* PÍLULA PROMOCIONAL À DIREITA */
+    .promo-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 6px 14px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .promo-pill .tag-destaque {
+      background: #ffd100;
+      color: #103b27;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+    /* LINHA INFERIOR: ENDEREÇO + LINKS DE NAVEGAÇÃO + CARRINHO */
+    .topo-linha-inferior {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 18px;
+      margin-top: 10px;
+      padding-top: 6px;
+    }
+    .endereco-topo {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: white;
+      padding: 4px 8px;
+      border-radius: 6px;
+      transition: background 0.15s;
+      max-width: 210px;
+      cursor: pointer;
+    }
+    .endereco-topo:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+    .endereco-topo svg {
+      flex-shrink: 0;
+      opacity: 0.9;
+    }
+    .endereco-texto {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .endereco-texto small {
+      font-size: 11px;
+      color: #bfe0cd;
+      line-height: 1.1;
+    }
+    .endereco-texto span {
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    /* MENU CENTRAL + DROPDOWN DE CATEGORIAS */
+    .menu-topo {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      position: relative;
+    }
+    .menu-topo > button,
+    .menu-topo > a {
+      background: transparent;
+      border: none;
+      color: #e4f3ea;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      padding: 4px 2px;
+      text-decoration: none;
+      position: relative;
+      transition: color 0.15s;
+    }
+    .menu-topo > button:hover,
+    .menu-topo > a:hover,
+    .menu-topo > button.ativo {
+      color: #ffffff;
+      font-weight: 700;
+    }
+    .menu-topo > button.ativo::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 2px;
+      background: #ffd100;
+      border-radius: 2px;
+    }
+    .dropdown-categorias {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+    .btn-dropdown-cat {
+      background: transparent;
+      border: none;
+      color: #e4f3ea;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      padding: 4px 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .btn-dropdown-cat:hover,
+    .dropdown-categorias.aberta .btn-dropdown-cat {
+      color: #ffffff;
+    }
+    .dropdown-painel {
+      display: none;
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 0;
+      min-width: 235px;
+      max-height: 360px;
+      overflow-y: auto;
+      background: #232725;
+      color: #f3f5f4;
+      border-radius: 8px;
+      padding: 8px 0;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      z-index: 950;
+    }
+    .dropdown-painel::before {
+      content: "";
+      position: absolute;
+      top: -6px;
+      left: 22px;
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-bottom: 6px solid #232725;
+    }
+    .dropdown-categorias.aberta .dropdown-painel {
+      display: block;
+    }
+    @media (hover: hover) and (min-width: 601px) {
+      .dropdown-categorias:hover .dropdown-painel {
+        display: block;
+      }
+    }
+    .dropdown-item {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: #e6eae8;
+      text-align: left;
+      padding: 11px 18px;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.15s, color 0.15s;
+    }
+    .dropdown-item:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+    }
+    .dropdown-item.ativo {
+      color: #ffd100;
+      font-weight: 700;
+      background: rgba(255, 209, 0, 0.08);
+    }
+    .dropdown-item .seta-dir {
+      color: #9aa39e;
+      font-size: 14px;
+    }
+    .badge-gratis {
+      display: inline-block;
+      background: #00a650;
+      color: white;
+      font-size: 9px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 4px;
+      margin-right: 4px;
+      vertical-align: middle;
+      text-transform: uppercase;
+    }
+    /* ATALHOS À DIREITA (PEDIDO + CARRINHO COM CONTADOR) */
+    .acoes-topo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .link-topo-pedido {
+      color: #e4f3ea;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .link-topo-pedido:hover {
+      color: #ffffff;
+    }
+    .btn-carrinho-topo {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-decoration: none;
+      padding: 6px 8px;
+      border-radius: 8px;
+      transition: background 0.15s;
+      cursor: pointer;
+    }
+    .btn-carrinho-topo:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+    .contador-topo {
+      position: absolute;
+      top: 0px;
+      right: 1px;
+      background: #ffd100;
+      color: #103b27;
+      font-size: 11px;
+      font-weight: 900;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 4px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+    /* CARROSSEL / PAINEL DE BANNERS */
+    .banner-carrossel {
+      position: relative;
+      width: 100%;
+      max-width: 1150px;
+      margin: 20px auto 12px;
+      padding: 0 18px;
+    }
+    .banner-janela {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+      background: #e8efe9;
+    }
+    .banner-trilho {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+    }
+    .banner-slide {
+      min-width: 100%;
+      position: relative;
+    }
+    .banner-slide.banner-clicavel {
+      cursor: pointer;
+    }
+    .banner-slide.banner-clicavel:focus-visible {
+      outline: 4px solid #176b45;
+      outline-offset: -4px;
+    }
+    .banner-slide img {
+      width: 100%;
+      height: 310px;
+      object-fit: cover;
+      display: block;
+    }
+    .banner-seta {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 54px;
+      background: rgba(255, 255, 255, 0.94);
+      color: #176b45;
+      border: 1px solid #d5e2da;
+      font-size: 24px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+      transition: all 0.2s;
+      z-index: 5;
+    }
+    .banner-seta:hover {
+      background: #176b45;
+      color: #ffffff;
+    }
+    .banner-seta.prev {
+      left: 0;
+      border-radius: 0 28px 28px 0;
+    }
+    .banner-seta.next {
+      right: 0;
+      border-radius: 28px 0 0 28px;
+    }
+    .banner-dots {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.75);
+      padding: 6px 12px;
+      border-radius: 20px;
+      backdrop-filter: blur(4px);
+      z-index: 5;
+    }
+    .banner-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 1.5px solid #176b45;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .banner-dot.ativo {
+      background: #176b45;
+      width: 22px;
+      border-radius: 10px;
+    }
+    /* ÁREA PRINCIPAL */
+    .container {
+      max-width: 1150px;
+      margin: auto;
+      padding: 16px 18px 25px;
+    }
+    /* FAIXA DE AVISO DE PEDIDO MÍNIMO E ENTREGA NO CATÁLOGO */
+    .faixa-entrega-aviso {
+      background: #fffbeb;
+      border: 1.5px solid #fde68a;
+      color: #78350f;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 14px;
+      line-height: 1.45;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+    .faixa-entrega-aviso a {
+      color: #176b45;
+      font-weight: 800;
+      text-decoration: underline;
+      white-space: nowrap;
+    }
+    /* INDICADOR DO FILTRO ATIVO */
+    .barra-filtro-ativo {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #ffffff;
+      border: 1px solid #dce4de;
+      border-radius: 12px;
+      padding: 12px 18px;
+      margin-bottom: 18px;
+    }
+    .barra-filtro-ativo.visivel {
+      display: flex;
+    }
+    .barra-filtro-ativo span {
+      font-size: 15px;
+      font-weight: 700;
+      color: #1f2421;
+    }
+    .barra-filtro-ativo strong {
+      color: #176b45;
+    }
+    .btn-limpar-filtro {
+      background: #edf5f0;
+      color: #176b45;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-limpar-filtro:hover {
+      background: #dcebe2;
+    }
+    /* AVISO DE VARIANTES NO CARD */
+    .resumo-opcoes-card {
+      font-size: 12.5px;
+      color: #4f5d55;
+      background: #f3f7f4;
+      border: 1px dashed #c4d6cb;
+      border-radius: 8px;
+      padding: 7px 10px;
+      margin: 6px 0 4px;
+      line-height: 1.35;
+    }
+    .resumo-opcoes-card strong {
+      color: #176b45;
+    }
+    /* SELETOR DE VARIANTES */
+    .variantes-box {
+      margin: 10px 0 6px;
+    }
+    .variantes-titulo {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #4a554e;
+      margin-bottom: 6px;
+    }
+    .variantes-titulo span {
+      color: #176b45;
+    }
+    .variantes-opcoes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .btn-variante {
+      padding: 6px 10px;
+      border: 1.5px solid #cfd8d2;
+      background: #f9fbfa;
+      color: #242b26;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+      line-height: 1.25;
+      text-align: left;
+    }
+    .btn-variante:hover {
+      border-color: #176b45;
+      background: #edf5f0;
+    }
+    .btn-variante.ativa {
+      background: #176b45;
+      color: #ffffff;
+      border-color: #176b45;
+      box-shadow: 0 2px 6px rgba(23, 107, 69, 0.25);
+    }
+    /* DETALHES DO PRODUTO */
+    .detalhe-card {
+      background: white;
+      padding: 25px;
+      border-radius: 18px;
+      border: 1px solid #e3e8e4;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    }
+    .detalhe-card img {
+      width: 100%;
+      height: 350px;
+      object-fit: contain;
+    }
+    .detalhe-info h2 {
+      font-size: 28px;
+      margin: 10px 0;
+    }
+    .detalhe-info .preco {
+      color: #176b45;
+      font-size: 28px;
+      font-weight: 800;
+    }
+    .detalhe-info .descricao {
+      font-size: 16.5px;
+      line-height: 1.65;
+      color: #555;
+      margin: 18px 0;
+    }
+    .detalhe-info .variantes-titulo {
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+    .detalhe-info .btn-variante {
+      padding: 9px 14px;
+      font-size: 14px;
+    }
+    .detalhe-card button.btn-adicionar-detalhe {
+      width: 100%;
+      margin-top: 20px;
+      padding: 16px;
+      background: #176b45;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    /* PRODUTOS */
+    .produtos {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 20px;
+    }
+    .produto {
+      background: white;
+      border: 1px solid #e3e8e4;
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .produto:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.09);
+    }
+    .badge-categoria {
+      align-self: flex-start;
+      background: #edf5f0;
+      color: #176b45;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+    .produto img {
+      width: 100%;
+      height: 190px;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 10px;
+    }
+    .produto h3 {
+      cursor: pointer;
+      font-size: 17px;
+      line-height: 1.35;
+      margin: 12px 0 6px;
+      color: #1f2421;
+    }
+    .produto .preco {
+      color: #176b45;
+      font-size: 24px;
+      font-weight: 800;
+      margin: 10px 0 14px;
+    }
+    .produto button.btn-add {
+      width: 100%;
+      padding: 15px 12px;
+      background: #176b45;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .produto button.btn-add:hover {
+      background: #105234;
+    }
+    /* TELA SEPARADA DO PEDIDO */
+    #telaPedido {
+      display: none;
+    }
+    .btn-voltar-tela {
+      background: white;
+      color: #1f2421;
+      border: 1px solid #d5ddd7;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 20px;
+      transition: background 0.15s;
+    }
+    .btn-voltar-tela:hover {
+      background: #edf2ef;
+    }
+    .carrinho {
+      background: white;
+      padding: 28px;
+      border-radius: 20px;
+      border: 2px solid #e2e8e4;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+    }
+    .carrinho-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 2px solid #f0f3f1;
+      padding-bottom: 15px;
+      margin-bottom: 15px;
+    }
+    .carrinho-header h2 {
+      margin: 0;
+      font-size: 25px;
+    }
+    .limpar-carrinho {
+      background: transparent;
+      color: #b91c1c;
+      border: 1px solid #fca5a5;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .item-carrinho {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 15px;
+      padding: 18px 0;
+      border-bottom: 1px solid #edf0ed;
+      font-size: 17px;
+    }
+    .info-item strong.nome-item {
+      font-size: 18px;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .info-item p {
+      margin: 4px 0;
+      color: #555;
+      font-size: 16px;
+    }
+    .controles-quantidade {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .controles-quantidade button {
+      width: 44px;
+      height: 44px;
+      border: 2px solid #cfe0d6;
+      background: #f2f7f4;
+      color: #176b45;
+      border-radius: 10px;
+      font-size: 24px;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .controles-quantidade button:hover {
+      background: #dce9e0;
+    }
+    .controles-quantidade strong {
+      font-size: 20px;
+      min-width: 28px;
+      text-align: center;
+    }
+    .remover-item {
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    /* BARRA DE PEDIDO MÍNIMO NO CARRINHO */
+    .box-pedido-minimo {
+      background: #fef2f2;
+      border: 1.5px solid #fca5a5;
+      color: #991b1b;
+      padding: 14px 16px;
+      border-radius: 12px;
+      margin-top: 18px;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+    .box-pedido-minimo.atingido {
+      background: #ecfdf5;
+      border-color: #6ee7b7;
+      color: #065f46;
+    }
+    .barra-progresso-bg {
+      width: 100%;
+      height: 8px;
+      background: rgba(0, 0, 0, 0.1);
+      border-radius: 6px;
+      margin-top: 10px;
+      overflow: hidden;
+    }
+    .barra-progresso-fill {
+      height: 100%;
+      background: #176b45;
+      transition: width 0.3s ease;
+    }
+    .total-box {
+      background: #f2f7f4;
+      padding: 18px 20px;
+      border-radius: 12px;
+      margin: 16px 0 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 24px;
+      font-weight: 800;
+      color: #176b45;
+    }
+    .vazio {
+      color: #666;
+      font-size: 18px;
+      padding: 15px 0;
+    }
+    /* DADOS DO CLIENTE */
+    .dados-cliente {
+      margin-top: 25px;
+      padding: 22px;
+      background: #f8faf8;
+      border: 1px solid #dce4de;
+      border-radius: 16px;
+    }
+    .dados-cliente h2 {
+      font-size: 21px;
+      margin-top: 0;
+      margin-bottom: 5px;
+    }
+    .dados-cliente label {
+      display: block;
+      margin: 18px 0 8px;
+      font-size: 17px;
+      font-weight: 700;
+    }
+    .dados-cliente input,
+    .dados-cliente select {
+      width: 100%;
+      padding: 16px;
+      border: 2px solid #cbd5ce;
+      border-radius: 10px;
+      font-size: 17px;
+      background: white;
+      color: #1f2421;
+    }
+    .dados-cliente input:focus,
+    .dados-cliente select:focus {
+      outline: none;
+      border-color: #176b45;
+      box-shadow: 0 0 0 3px rgba(23, 107, 69, 0.15);
+    }
+    .erro-campo {
+      color: #b91c1c;
+      font-size: 15px;
+      font-weight: 600;
+      margin-top: 6px;
+      display: none;
+    }
+    /* AVISO DE FRETE FORA DE NITERÓI */
+    .aviso-frete-regiao {
+      background: #eff6ff;
+      border-left: 4px solid #2563eb;
+      color: #1e3a8a;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 14.5px;
+      margin-top: 12px;
+      line-height: 1.45;
+    }
+    /* WHATSAPP */
+    .whatsapp {
+      width: 100%;
+      padding: 20px;
+      margin-top: 24px;
+      background: #1ea851;
+      color: white;
+      border: none;
+      border-radius: 14px;
+      font-size: 20px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(30, 168, 81, 0.3);
+      transition: background 0.2s;
+    }
+    .whatsapp:hover:not(:disabled) {
+      background: #16873f;
+    }
+    .whatsapp:disabled {
+      background: #9ca3af;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+    /* BOTÃO FLUTUANTE DE RESUMO DO CARRINHO */
+    .barra-flutuante {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 600px;
+      background: #176b45;
+      color: white;
+      padding: 16px 22px;
+      border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      text-decoration: none;
+      font-size: 17px;
+      font-weight: 700;
+      z-index: 998;
+      border: 2px solid #269160;
+      cursor: pointer;
+    }
+    .barra-flutuante.visivel {
+      display: flex;
+    }
+    /* AVISO DE PRODUTO ADICIONADO */
+    .aviso-carrinho {
+      position: fixed;
+      top: 90px;
+      right: 20px;
+      background: #104e32;
+      color: white;
+      padding: 16px 22px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      z-index: 999;
+      display: none;
+    }
+    .aviso-carrinho.mostrar {
+      display: block;
+    }
+    /* RODAPÉ HASTAX */
+    .rodape-site {
+      margin-top: 45px;
+      background: #ffffff;
+      border-top: 1px solid #e1e7e3;
+      color: #26332b;
+    }
+    .rodape-conteudo {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 38px 18px 28px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 36px;
+    }
+    .rodape-coluna h3 {
+      margin: 0 0 16px;
+      color: #176b45;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+    .rodape-coluna p,
+    .rodape-coluna a {
+      display: block;
+      margin: 0 0 10px;
+      color: #68736c;
+      font-size: 14px;
+      line-height: 1.5;
+      text-decoration: none;
+    }
+    .rodape-coluna a:hover {
+      color: #176b45;
+      text-decoration: underline;
+    }
+    .rodape-final {
+      border-top: 1px solid #e8ece9;
+      padding: 17px 18px;
+      color: #7a847e;
+      font-size: 12px;
+      text-align: center;
+    }
+    /* TABLET */
+   @media (max-width: 900px) {
+  .link-topo-pedido {
+    display: none;
+  }
+      .topo-linha-superior {
+        grid-template-columns: auto 1fr;
+        gap: 12px;
+      }
+      .topo-linha-inferior {
+        grid-template-columns: auto 1fr auto;
+        gap: 10px;
+      }
+      .endereco-topo {
+        max-width: 175px;
+      }
+    }
+    @media (min-width: 601px) and (max-width: 900px) {
+      .container {
+        width: 100%;
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+      .produtos {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .produto {
+        min-width: 0;
+      }
+    }
+    /* CELULAR (CONSOLIDADO) */
+    @media (max-width: 600px) {
+      html, body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+        padding-bottom: 104px;
+      }
+      .topo-inner {
+        width: 100%;
+        padding: 10px 10px 8px;
+      }
+      .topo-linha-superior {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 9px;
+      }
+      .marca-box {
+        min-width: 0;
+      }
+      .marca-texto span {
+        display: none;
+      }
+      .marca-texto h1 {
+        font-size: 19px;
+      }
+      .logo {
+        width: 38px;
+        height: 36px;
+      }
+      .busca-wrapper {
+        width: 100%;
+        min-width: 0;
+      }
+      .busca {
+        height: 38px;
+        font-size: 14px;
+        padding: 0 74px 0 12px;
+      }
+      .btn-lupa {
+        height: 38px;
+        width: 38px;
+      }
+      .limpar-busca {
+        right: 40px;
+      }
+      .topo-linha-inferior {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        gap: 8px;
+        margin-top: 8px;
+        padding-top: 4px;
+      }
+      .endereco-topo {
+        display: none;
+      }
+      .menu-topo {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        gap: 12px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        white-space: nowrap;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+        padding: 5px 1px 7px;
+      }
+      .menu-topo::-webkit-scrollbar {
+        display: none;
+      }
+      .menu-topo > button,
+      .menu-topo > a,
+      .btn-dropdown-cat {
+        flex: 0 0 auto;
+        font-size: 12px;
+      }
+      .dropdown-categorias {
+        position: static;
+      }
+      .dropdown-painel {
+        position: fixed;
+        top: 122px;
+        left: 10px;
+        right: 10px;
+        width: auto;
+        min-width: 0;
+        max-height: 60vh;
+        overflow-y: auto;
+        z-index: 1000;
+      }
+      .dropdown-painel::before {
+        display: none;
+      }
+      .acoes-topo {
+        flex: 0 0 auto;
+        gap: 4px;
+      }
+      .banner-carrossel {
+        width: 100%;
+        max-width: none;
+        margin: 10px auto 8px;
+        padding: 0 8px;
+      }
+      .banner-janela {
+        border-radius: 12px;
+      }
+      .banner-slide img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 6;
+        object-fit: cover;
+      }
+      .banner-seta {
+        width: 34px;
+        height: 42px;
+        font-size: 20px;
+      }
+      .container {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 10px 8px 20px;
+      }
+      .faixa-entrega-aviso {
+        font-size: 13px;
+        padding: 10px 12px;
+        margin-bottom: 12px;
+      }
+      .detalhe-card {
+        width: 100%;
+        min-width: 0;
+        grid-template-columns: minmax(0, 1fr);
+        padding: 14px;
+        gap: 14px;
+      }
+      .detalhe-card img {
+        width: 100%;
+        max-width: 100%;
+        height: 220px;
+      }
+      .detalhe-info h2 {
+        font-size: 23px;
+      }
+      .produtos {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .produto {
+        min-width: 0;
+        width: 100%;
+        padding: 9px;
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      .produto img {
+        display: block;
+        width: 100%;
+        height: clamp(105px, 34vw, 155px);
+        object-fit: contain;
+      }
+      .produto h3 {
+        font-size: 14px;
+        line-height: 1.3;
+        overflow-wrap: anywhere;
+        word-break: normal;
+      }
+      .produto .preco {
+        font-size: clamp(17px, 4.8vw, 21px);
+        line-height: 1.2;
+        overflow-wrap: anywhere;
+      }
+      .produto button.btn-add {
+        min-height: 42px;
+        padding: 10px 5px;
+        font-size: 13px;
+        line-height: 1.2;
+        white-space: normal;
+      }
+      .badge-categoria {
+        max-width: 100%;
+        font-size: 10px;
+        padding: 4px 7px;
+        overflow-wrap: anywhere;
+      }
+      .resumo-opcoes-card {
+        font-size: 11px;
+        padding: 6px 7px;
+      }
+      .variantes-opcoes {
+        gap: 5px;
+      }
+      .btn-variante {
+        max-width: 100%;
+        font-size: 11px;
+        padding: 5px 8px;
+        overflow-wrap: anywhere;
+      }
+      .carrinho {
+        width: 100%;
+        padding: 14px;
+        border-radius: 16px;
+      }
+      .carrinho-header h2 {
+        font-size: 21px;
+      }
+      .total-box {
+        font-size: 20px;
+        padding: 14px 16px;
+      }
+      .dados-cliente {
+        padding: 13px;
+      }
+      .dados-cliente input,
+      .dados-cliente select {
+        min-width: 0;
+        max-width: 100%;
+        padding: 13px;
+        font-size: 16px;
+      }
+      .whatsapp {
+        font-size: 16px;
+        padding: 17px 12px;
+      }
+      .item-carrinho {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+      }
+      .remover-item {
+        width: 100%;
+        text-align: center;
+      }
+      .barra-flutuante {
+        width: calc(100% - 16px);
+        left: 8px;
+        right: 8px;
+        bottom: max(8px, env(safe-area-inset-bottom));
+        transform: none;
+        padding: 13px 14px;
+        font-size: 14px;
+      }
+      .aviso-carrinho {
+        left: 10px;
+        right: 10px;
+        top: 105px;
+        text-align: center;
+      }
+      .rodape-conteudo {
+        width: 100%;
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 30px 20px 22px;
+      }
+      .rodape-coluna h3 {
+        margin-bottom: 10px;
+      }
+    }
+    /* CELULARES BEM ESTREITOS */
+    @media (max-width: 360px) {
+      .produtos {
+        gap: 7px;
+      }
+      .produto {
+        padding: 7px;
+      }
+      .produto h3 {
+        font-size: 13px;
+      }
+      .produto button.btn-add {
+        font-size: 12px;
+      }
+      .menu-topo {
+        gap: 10px;
+      }
+    }
+  </style>
+  <!-- ENVIO DE CÓPIA DO PEDIDO POR E-MAIL (EmailJS) -->
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script type="text/javascript">
+    (function () {
+      emailjs.init({
+        publicKey: "SUA_PUBLIC_KEY"
+      });
+    })();
+  </script>
+</head>
+<body id="topo">
+  <header class="topo-ml">
+    <div class="topo-inner">
+      <div class="topo-linha-superior">
+        <a class="marca-box" onclick="resetarInicio()">
+          <img
+            src="imagens/logo.png"
+            alt="Logo HASTAX"
+            class="logo"
+            onerror="this.style.display='none'"
+          >
+          <div class="marca-texto">
+            <h1>HASTAX</h1>
+            <span>DISTRIBUIDORA DE LIMPEZA</span>
+          </div>
+        </a>
+        <div class="busca-wrapper">
+          <input
+            type="text"
+            id="busca"
+            class="busca"
+            placeholder="Buscar produtos, marcas e muito mais..."
+            aria-label="Buscar produto"
+          >
+          <button type="button" id="btnLimparBusca" class="limpar-busca" onclick="limparBusca()" aria-label="Limpar busca">✕</button>
+          <button type="button" class="btn-lupa" onclick="document.getElementById('produtos').scrollIntoView({behavior:'smooth'})" aria-label="Pesquisar">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+        </div>
+        <div class="promo-pill">
+  <span class="tag-destaque">HASTAX+</span>
+  <span>Atacado e Varejo • Entrega Rápida</span>
+</div>
+      </div>
+      <div class="topo-linha-inferior">
+        <a class="endereco-topo" onclick="abrirTelaPedido(true)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          <div class="endereco-texto">
+            <small id="topoSaudacao">Enviar para</small>
+            <span id="topoEnderecoTexto">Informe seu endereço</span>
+          </div>
+        </a>
+        <nav class="menu-topo" id="menuTopo" aria-label="Atalhos rápidos">
+          <div class="dropdown-categorias" id="dropdownCategorias">
+            <button type="button" class="btn-dropdown-cat" onclick="alternarDropdownCategorias(event)" aria-expanded="false">
+              Categorias ▾
+            </button>
+            <div class="dropdown-painel" id="listaDropdownCategorias" role="menu"></div>
+          </div>
+          <button type="button" data-cat="Ofertas" onclick="selecionarCategoria('Ofertas')">Ofertas</button>
+          <button type="button" data-cat="Melhores Produtos" onclick="selecionarCategoria('Melhores Produtos')">Melhores Produtos</button>
+          <button type="button" data-cat="Mais Vendidos" onclick="selecionarCategoria('Mais Vendidos')">Mais Vendidos</button>
+          <a onclick="abrirTelaPedido()"><span class="badge-gratis">RÁPIDO</span>Fazer Pedido</a>
+          <a href="https://wa.me/5521985813510" target="_blank" rel="noopener noreferrer">Contato</a>
+        </nav>
+        <div class="acoes-topo">
+          <a class="link-topo-pedido" onclick="abrirTelaPedido()">Meu Pedido</a>
+          <a class="btn-carrinho-topo" onclick="abrirTelaPedido()" aria-label="Ver carrinho">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+            <span class="contador-topo" id="contadorTopo">0</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+  <section class="banner-carrossel" id="painelBanners" aria-label="Destaques e Promoções">
+    <div class="banner-janela">
+      <div class="banner-trilho" id="bannerTrilho"></div>
+      <button type="button" class="banner-seta prev" onclick="mudarBanner(-1)" aria-label="Banner anterior">‹</button>
+      <button type="button" class="banner-seta next" onclick="mudarBanner(1)" aria-label="Próximo banner">›</button>
+      <div class="banner-dots" id="bannerDots"></div>
+    </div>
+  </section>
+  <main class="container">
+    <div id="avisoCarrinho" class="aviso-carrinho" role="status" aria-live="polite"></div>
+
+    <!-- AVISO DE PEDIDO MÍNIMO E CONDIÇÕES DE ENTREGA -->
+    <div class="faixa-entrega-aviso" id="faixaEntregaAviso">
+      <span>🚚 <strong>Pedido mínimo: R$ 150,00.</strong> Entregas fora de Niterói possuem frete — verifique as condições para sua região.</span>
+      <a href="https://wa.me/5521985813510?text=Ol%C3%A1!%20Gostaria%20de%20verificar%20as%20condi%C3%A7%C3%B5es%20de%20entrega%20e%20frete%20para%20a%20minha%20regi%C3%A3o." target="_blank" rel="noopener noreferrer">Consultar minha região →</a>
+    </div>
+
+    <div class="barra-filtro-ativo" id="barraFiltroAtivo">
+      <span>Filtrando por: <strong id="textoFiltroAtivo"></strong></span>
+      <button type="button" class="btn-limpar-filtro" onclick="selecionarCategoria('Todos')">Ver todos</button>
+    </div>
+    <section class="produtos" id="produtos" aria-label="Lista de produtos"></section>
+    <section id="detalhesProduto" style="display: none;">
+      <button type="button" class="btn-voltar-tela" onclick="fecharDetalhes()">
+        ← Voltar aos produtos
+      </button>
+      <div id="conteudoDetalhes"></div>
+      <h2 style="margin-top: 35px;">Produtos relacionados</h2>
+      <section class="produtos" id="produtosRelacionados"></section>
+    </section>
+    <section id="telaPedido">
+      <button type="button" class="btn-voltar-tela" onclick="fecharTelaPedido()">
+        ← Voltar aos produtos
+      </button>
+      <div class="carrinho">
+        <div class="carrinho-header">
+          <h2>🛒 Meu Pedido</h2>
+          <button type="button" id="btnLimparCarrinho" class="limpar-carrinho" onclick="limparCarrinho()" style="display: none;">
+            Esvaziar pedido
+          </button>
+        </div>
+        <div id="itensCarrinho">
+          <p class="vazio">Seu pedido está vazio. Escolha os produtos no catálogo.</p>
+        </div>
+
+        <!-- STATUS DO PEDIDO MÍNIMO DE R$ 150 -->
+        <div id="statusPedidoMinimo" class="box-pedido-minimo"></div>
+
+        <div class="total-box">
+          <span>Total do Pedido:</span>
+          <span id="total">R$ 0,00</span>
+        </div>
+        <div class="dados-cliente" id="dadosEntregaBox">
+          <h2>📋 Dados para entrega</h2>
+          <label for="nomeCliente">Seu nome: *</label>
+          <input type="text" id="nomeCliente" placeholder="Ex: Maria Silva" autocomplete="name" oninput="atualizarEnderecoTopo()">
+          <div id="erroNome" class="erro-campo">Por favor, digite seu nome.</div>
+          <label for="enderecoCliente">Endereço completo (Rua, número, bairro e cidade): *</label>
+          <input type="text" id="enderecoCliente" placeholder="Ex: Rua da Conceição, 100 - Centro, Niterói" autocomplete="street-address" oninput="atualizarEnderecoTopo()">
+          <div id="erroEndereco" class="erro-campo">Por favor, informe o endereço de entrega.</div>
+
+          <!-- AVISO DE FRETE FORA DE NITERÓI -->
+          <div class="aviso-frete-regiao">
+            ℹ️ <strong>Condições de entrega:</strong> Verifique as condições de entrega na sua região. <strong>Por gentileza,fale com um de nossos atendentes para mais informações.</strong> 
+          </div>
+
+          <label for="complementoCliente">Complemento ou ponto de referência:</label>
+          <input type="text" id="complementoCliente" placeholder="Ex: Casa 2, Apto 101, perto da padaria...">
+          <label for="pagamentoCliente">Forma de pagamento:</label>
+          <select id="pagamentoCliente" onchange="verificarTroco()">
+            <option value="Pix">Pix</option>
+            <option value="Cartão na entrega">Cartão (Débito / Crédito na entrega)</option>
+            <option value="Dinheiro">Dinheiro</option>
+          </select>
+          <div id="areaTroco" style="display: none;">
+            <label for="trocoCliente">Precisa de troco para quanto?</label>
+            <input type="text" id="trocoCliente" placeholder="Ex: Troco para R$ 100,00 (ou deixe em branco)">
+          </div>
+        </div>
+        <button type="button" id="btnEnviarWhats" class="whatsapp" onclick="enviarWhatsApp()">
+          ✅ Enviar pedido pelo WhatsApp
+        </button>
+      </div>
+    </section>
+  </main>
+  <footer class="rodape-site">
+    <div class="rodape-conteudo">
+      <section class="rodape-coluna" id="sobre">
+        <h3>Sobre</h3>
+        <p>HASTAX — Distribuidora de Material de Limpeza.</p>
+        <p>Pedido mínimo: R$ 150,00. Entregas fora de Niterói possuem frete sob consulta.</p>
+        <a href="#topo" onclick="resetarInicio(); return false;">Voltar ao início</a>
+      </section>
+      <section class="rodape-coluna" id="contato">
+        <h3>Contato</h3>
+        <a href="https://wa.me/5521974430299" target="_blank" rel="noopener noreferrer">WhatsApp: (21) 98581-3510</a>
+        <a href="tel:+5521974430299">Telefone: (21) 97443-0299</a>
+        <a href="mailto:hastax429@gmail.com">E-mail: hastax429@gmail.com</a>
+      </section>
+      <section class="rodape-coluna" id="redes-sociais">
+        <h3>Redes sociais</h3>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">hastax.rj</a>
+        <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">HASTAX NIT</a>
+      </section>
+    </div>
+    <div class="rodape-final">
+      © 2026 HASTAX — Todos os direitos reservados.
+    </div>
+  </footer>
+  <a id="barraFlutuante" class="barra-flutuante" onclick="abrirTelaPedido()">
+    <span id="resumoFlutuante">🛒 0 itens</span>
+    <span id="acaoFlutuante">Ver Pedido →</span>
+  </a>
+  <script>
+    const banners = [
+      {
+        imagem: "imagens/banner2.png",
+        alt: "Promoções da Semana HASTAX",
+        fallbackTexto: "BANNER 1 • PROMOÇÕES DA SEMANA (imagens/banner2.png)"
+      },
+      {
+        imagem: "imagens/banner1.png",
+        alt: "Confira os sacos de lixo HASTAX",
+        categoria: "Sacos de lixo",
+        fallbackTexto: "BANNER 2 • CLIQUE PARA VER SACOS DE LIXO (imagens/banner1.png)"
+      },
+      {
+        imagem: "imagens/banner3.png",
+        alt: "Linha Profissional e Condomínios HASTAX",
+        fallbackTexto: "BANNER 3 • LINHA PROFISSIONAL (imagens/banner3.png)"
+      }
+    ];
+    let bannerAtual = 0;
+    let intervaloBanner;
+    function posicionarDropdownMobile() {
+      const painel = document.getElementById("listaDropdownCategorias");
+      const header = document.querySelector("header.topo-ml");
+      if (!painel || !header) return;
+      if (window.innerWidth <= 600) {
+        const rect = header.getBoundingClientRect();
+        painel.style.top = `${Math.max(0, Math.round(rect.bottom + 4))}px`;
+      } else {
+        painel.style.top = "";
+      }
+    }
+    function iniciarBanners() {
+      const trilho = document.getElementById("bannerTrilho");
+      const dots = document.getElementById("bannerDots");
+      const painel = document.getElementById("painelBanners");
+      if (!banners || banners.length === 0) {
+        painel.style.display = "none";
+        return;
+      }
+      trilho.innerHTML = banners.map(b => `
+        <div
+          class="banner-slide ${b.categoria ? "banner-clicavel" : ""}"
+          ${b.categoria ? `role="link" tabindex="0" aria-label="Ver categoria ${b.categoria}" onclick="irParaCategoriaBanner('${b.categoria}')" onkeydown="if(event.key === 'Enter' || event.key === ' '){event.preventDefault(); irParaCategoriaBanner('${b.categoria}');}"` : ""}
+        >
+          <img
+            src="${b.imagem}"
+            alt="${b.alt}"
+            onerror="this.onerror=null; this.src='https://placehold.co/1200x340/176b45/ffffff?text=${encodeURIComponent(b.fallbackTexto)}';"
+          >
+        </div>
+      `).join("");
+      dots.innerHTML = banners.map((_, idx) => `
+        <button
+          type="button"
+          class="banner-dot ${idx === 0 ? "ativo" : ""}"
+          onclick="irParaBanner(${idx})"
+          aria-label="Ir para o banner ${idx + 1}"
+        ></button>
+      `).join("");
+      iniciarAutoPlayBanner();
+      painel.addEventListener("mouseenter", () => clearInterval(intervaloBanner));
+      painel.addEventListener("mouseleave", iniciarAutoPlayBanner);
+      let toqueInicioX = 0;
+      painel.addEventListener("touchstart", e => {
+        toqueInicioX = e.touches[0].clientX;
+      }, { passive: true });
+      painel.addEventListener("touchend", e => {
+        const diff = toqueInicioX - e.changedTouches[0].clientX;
+        if (Math.abs(diff) > 40) {
+          mudarBanner(diff > 0 ? 1 : -1);
+        }
+      }, { passive: true });
+    }
+    function atualizarPosicaoBanner() {
+      const trilho = document.getElementById("bannerTrilho");
+      trilho.style.transform = `translateX(-${bannerAtual * 100}%)`;
+      document.querySelectorAll(".banner-dot").forEach((dot, idx) => {
+        dot.classList.toggle("ativo", idx === bannerAtual);
+      });
+    }
+    function mudarBanner(direcao) {
+      bannerAtual = (bannerAtual + direcao + banners.length) % banners.length;
+      atualizarPosicaoBanner();
+      iniciarAutoPlayBanner();
+    }
+    function irParaBanner(indice) {
+      bannerAtual = indice;
+      atualizarPosicaoBanner();
+      iniciarAutoPlayBanner();
+    }
+    function iniciarAutoPlayBanner() {
+      clearInterval(intervaloBanner);
+      if (banners.length > 1) {
+        intervaloBanner = setInterval(() => {
+          bannerAtual = (bannerAtual + 1) % banners.length;
+          atualizarPosicaoBanner();
+        }, 5000);
+      }
+    }
+    const produtos = [
+      { id: 1, nome: "Álcool em Gel 70% 500ml", categoria: "Higiene", destaques: ["Mais Vendidos"], preco: 7.94, imagem: "imagens/alcoolemgel70500ml.jpg", descricao: "Álcool em gel antisséptico 70% 500ml com válvula pump para higienização prática das mãos." },
+      { id: 2, nome: "Sabonete Líquido 5L", categoria: "Higiene", destaques: ["Mais Vendidos", "Melhores Produtos"], preco: 41.66, tipoVariante: "Marca / Essência", descricao: "Sabonete líquido galão de 5 litros para reposição em dispensers e ambientes comerciais.", variantes: [{ rotulo: "Stork Erva Doce", imagem: "imagens/sabonete.jpg" }, { rotulo: "Top Bel Erva Doce", imagem: "imagens/saboneteervadoce.jpg" }] },
+      { id: 3, nome: "Refil Sabonete Líquido Erva Doce 800ml", categoria: "Higiene", destaques: ["Ofertas"], preco: 9.16, imagem: "imagens/refildeervadoce.jpg", descricao: "Refil de sabonete líquido 800ml essência Erva Doce, prático e econômico para abastecimento rápido." },
+      { id: 4, nome: "Aromatizador de Ambientes Lavanda 120ml", categoria: "Aromatizantes", destaques: ["Ofertas"], preco: 14.24, imagem: "imagens/aromatizador lavanda.jpg", descricao: "Aromatizador de ambientes Nobre 120ml fragrância Lavanda para perfumar salas, escritórios e banheiros." },
+      { id: 5, nome: "Aromatizador Aerossol Lev e Uze Lavanda", categoria: "Aromatizantes", destaques: ["Melhores Produtos"], preco: 15.40, imagem: "imagens/lev e uze lavanda.jpg", descricao: "Aromatizador de ambientes em aerossol Lev e Uze fragrância Lavanda para perfumação imediata." },
+      { id: 6, nome: "Neutralizador de Odores 5L", categoria: "Aromatizantes", destaques: ["Melhores Produtos"], preco: 56.00, imagem: "imagens/neutralizadordeodor.jpg", descricao: "Neutralizador de odores galão de 5 litros para eliminar maus odores e manter o ambiente agradável." },
+      { id: 7, nome: "Detergente Neutro 5L", categoria: "Limpeza", destaques: ["Mais Vendidos"], preco: 24.80, tipoVariante: "Marca", descricao: "Detergente neutro galão de 5 litros com alto rendimento para limpeza de louças e superfícies.", variantes: [{ rotulo: "Top Bel", imagem: "imagens/detergente neutro.jpg" }, { rotulo: "Stork", imagem: "imagens/detergente stork neutro.jpg" }] },
+      { id: 8, nome: "Desinfetante Concentrado Lavanda Liex 5L", categoria: "Limpeza", destaques: ["Mais Vendidos", "Melhores Produtos"], preco: 27.60, imagem: "imagens/desifetante concentrado lavanda.jpg", descricao: "Desinfetante concentrado Liex fragrância Lavanda 5 litros de alto rendimento para limpeza profissional." },
+      { id: 9, nome: "Cloro 5L", categoria: "Limpeza", destaques: ["Mais Vendidos"], preco: 11.00, imagem: "imagens/cloro.jpg", descricao: "Cloro galão de 5 litros indicado para limpeza pesada e desinfecção de superfícies." },
+      { id: 10, nome: "Hipoclorito de Sódio", categoria: "Limpeza", destaques: ["Melhores Produtos"], preco: 18.20, tipoVariante: "Versão", descricao: "Hipoclorito de sódio para higienização e desinfecção profissional conforme instruções do rótulo.", variantes: [{ rotulo: "Top Bel 5L", imagem: "imagens/hipoclorito.jpg" }, { rotulo: "Concentrado 12%", imagem: "imagens/hipoclorito12%.jpg" }] },
+      { id: 11, nome: "Cera Líquida Incolor 5L", categoria: "Limpeza", destaques: ["Melhores Produtos"], preco: 22.00, imagem: "imagens/cera incolor liquida.jpg", descricao: "Cera líquida incolor galão de 5 litros para dar brilho e proteção a pisos laváveis." },
+      { id: 12, nome: "Limpador Cremoso Cif 240ml", categoria: "Limpeza", destaques: ["Ofertas"], preco: 17.08, imagem: "imagens/cif240ml.jpg", descricao: "Limpador cremoso Cif 240ml para remoção eficiente de sujeiras difíceis e gorduras sem riscar." },
+      { id: 13, nome: "Multiuso Veja 500ml", categoria: "Limpeza", destaques: ["Ofertas"], preco: 8.05, imagem: "imagens/multiuso veja.jpg", descricao: "Limpador multiuso Veja 500ml para limpeza rápida de cozinhas, bancadas, azulejos e superfícies." },
+      { id: 14, nome: "Sabão em Pasta Neutral", categoria: "Limpeza", destaques: ["Ofertas"], preco: 9.62, tipoVariante: "Tamanho", descricao: "Sabão pastoso Neutral de alta eficiência na remoção de gorduras e sujeiras pesadas. Escolha o tamanho.", variantes: [{ rotulo: "200ml", preco: 9.62, imagem: "imagens/pasta neutral 200ml.jpg" }, { rotulo: "500ml", preco: 12.92, imagem: "imagens/sabão em pasta neutral.jpg" }] },
+      { id: 15, nome: "Limpa Pedras Pós-Obra 5L", categoria: "Limpeza", destaques: ["Melhores Produtos"], preco: 109.92, imagem: "imagens/limpa pedras pos obra.jpg", descricao: "Limpa pedras pós-obra 5 litros indicado para remoção de incrustações e resíduos de obra em pedras rústicas." },
+      { id: 16, nome: "Limpa Piso Pós-Obra 5L", categoria: "Limpeza", destaques: ["Melhores Produtos"], preco: 84.40, imagem: "imagens/limpa piso pos obra.jpg", descricao: "Limpador pós-obra 5 litros desenvolvido para limpeza pesada e remoção de resíduos em pisos." },
+      { id: 17, nome: "Limpa Vidros 5L", categoria: "Limpeza", destaques: ["Ofertas"], preco: 33.46, imagem: "imagens/limpa vidro.jpg", descricao: "Limpa vidros galão de 5 litros para limpeza sem manchas em vidros, espelhos e vitrines." },
+      { id: 18, nome: "Amaciante Urca 5L", categoria: "Lavanderia", destaques: ["Mais Vendidos"], preco: 22.00, imagem: "imagens/amaciante.jpg", descricao: "Amaciante Urca 5 litros que deixa as roupas macias, perfumadas e fáceis de passar." },
+      { id: 19, nome: "Lava Roupas Líquido Urca 5L", categoria: "Lavanderia", destaques: ["Mais Vendidos", "Melhores Produtos"], preco: 38.00, imagem: "imagens/lavaroupa.jpg", descricao: "Lava roupas líquido Urca galão de 5 litros com excelente dissolução e rendimento para lavanderia." },
+      { id: 20, nome: "Sabão em Pó Apyce", categoria: "Lavanderia", destaques: ["Ofertas"], preco: 46.20, imagem: "imagens/sabao em po apyc.jpg", descricao: "Sabão em pó Apyce eficiente para lavagem e remoção de sujeiras das roupas do dia a dia." },
+      { id: 21, nome: "Papel Higiênico Belisoft Silver", categoria: "Papéis", destaques: ["Mais Vendidos"], preco: 12.84, imagem: "imagens/belisoft silver.jpg", descricao: "Papel higiênico Belisoft Silver macio e resistente para banheiros residenciais e comerciais." },
+      { id: 22, nome: "Papel Higiênico Beligriffe", categoria: "Papéis", destaques: ["Melhores Produtos"], preco: 21.68, imagem: "imagens/papel higienico belli griffe.jpg", descricao: "Papel higiênico Beligriffe de alta qualidade e suavidade para o uso diário." },
+      { id: 23, nome: "Resma de Papel A4 Report", categoria: "Papelaria", destaques: ["Mais Vendidos"], preco: 47.80, imagem: "imagens/resmaa4.jpg", descricao: "Resma de papel sulfite A4 Report com excelente alvura e desempenho para impressões e escritório." },
+      { id: 24, nome: "Esponja de Aço Bom Bril", categoria: "Utensílios", destaques: ["Mais Vendidos", "Ofertas"], preco: 2.94, imagem: "imagens/bombril.jpg", descricao: "Esponja de aço Bom Bril tradicional para brilho e limpeza de panelas e utensílios metálicos." },
+      { id: 25, nome: "Mop Rotatório", categoria: "Utensílios", destaques: ["Melhores Produtos"], preco: 77.94, imagem: "imagens/mop rotatorio.jpg", descricao: "Mop rotatório completo com balde para limpeza prática de pisos sem contato manual com a água." },
+      { id: 26, nome: "Mop Spray", categoria: "Utensílios", destaques: ["Ofertas", "Melhores Produtos"], preco: 97.24, imagem: "imagens/mop spray.jpg", descricao: "Mop spray prático com gatilho pulverizador para limpeza rápida de pisos frios, laminados e porcelanatos." },
+      { id: 27, nome: "Luva de Látex Amarela Nobre (P, M, G)", categoria: "EPI / Luvas", destaques: ["Mais Vendidos"], preco: 5.42, imagem: "imagens/luva latex p,m,g.jpg", descricao: "Luva de látex amarela Nobre resistente para proteção das mãos durante serviços de limpeza." },
+      { id: 28, nome: "Flanela Laranja", categoria: "Panos", destaques: ["Ofertas"], preco: 2.08, imagem: "imagens/flanela laranja.jpg", descricao: "Flanela laranja macia ideal para lustrar móveis, vidros, metais e superfícies delicadas." },
+      { id: 29, nome: "Pano de Chão Tradicional", categoria: "Panos", destaques: ["Mais Vendidos"], preco: 5.16, imagem: "imagens/pano de chão tradicional.jpg", descricao: "Pano de chão tradicional absorvente e resistente para limpeza pesada e diária." },
+      { id: 30, nome: "Pano Perfex 30x30", categoria: "Panos", destaques: ["Ofertas"], preco: 36.00, imagem: "imagens/pano perfex 30x30.jpg", descricao: "Pano multiuso reutilizável tipo Perfex 30x30, higiênico e de secagem rápida." },
+      { id: 31, nome: "Bobina Fundo Reto 20x30", categoria: "Descartáveis", destaques: ["Ofertas"], preco: 16.86, imagem: "imagens/bobina fundo reto 20x30.jpg", descricao: "Bobina plástica fundo reto 20x30 prática para embalo de alimentos, porções e itens diversos." },
+      { id: 32, nome: "Coletora de Lixo 240L", categoria: "Coleta e Resíduos", destaques: ["Melhores Produtos"], preco: 480.84, imagem: "imagens/coletora 240l.jpg", descricao: "Lixeira coletora de 240 litros com rodas, resistente para condomínios, empresas e áreas externas." },
+      { id: 33, nome: "Saco de Lixo 20 Litros", categoria: "Sacos de lixo", destaques: ["Ofertas"], preco: 23.90, tipoVariante: "Modelo / Medida", ocultarVariantesNoCard: true, resumoCard: "Suporta até <strong>4kg</strong> • 40x50 • c/ 100 un.", imagem: "imagens/20l padrao.png", descricao: "Saco de lixo de 20 litros para cestos de banheiro, escritório e uso leve. Fardo com 100 unidades. Suporta até 4kg.", variantes: [{ rotulo: "Padrão • 40x50 • c/ 100 • Peso fardo: 0,5kg • Suporta até 4kg", imagem: "imagens/SACO DE LIXO.png" }] },
+      { id: 34, nome: "Saco de Lixo 40 Litros", categoria: "Sacos de lixo", destaques: ["Ofertas"], preco: 23.90, tipoVariante: "Modelo / Medida", ocultarVariantesNoCard: true, resumoCard: "Suporta até <strong>4kg</strong> • 50x60 • c/ 100 un.", imagem: "imagens/40l padrao.png", descricao: "Saco de lixo de 40 litros para lixeiras residenciais e comerciais de médio porte. Fardo com 100 unidades. Suporta até 4kg.", variantes: [{ rotulo: "Padrão • 50x60 • c/ 100 • Peso fardo: 1kg • Suporta até 4kg", imagem: "imagens/SACO DE LIXO.png" }] },
+      { id: 35, nome: "Saco de Lixo 60 Litros", categoria: "Sacos de lixo", destaques: ["Mais Vendidos"], preco: 0, tipoVariante: "Resistência / Medida", ocultarVariantesNoCard: true, resumoCard: "Suporta até <strong>6kg</strong> • 1 opções de resistência", imagem: "imagens/imagem do saco.png", descricao: "Saco de lixo de 60 litros disponível nas versões Leve e Pesado, com 100 unidades por fardo. Suporta até 6kg.", variantes: [{ rotulo: "Pesado padrão • 60x70 • c/ 100 • Peso fardo: 2kg • Suporta até 6kg", preco: 47.90, imagem: "imagens/SACO DE LIXO.png" }] },
+      { id: 36, nome: "Sacos de 100L", categoria: "Sacos de lixo", destaques: ["Mais Vendidos", "Melhores Produtos"], preco: 0, tipoVariante: "Linha / Resistência", ocultarVariantesNoCard: true, resumoCard: "3 opções (Médio, Pesado e Reforçado) • Suporta <strong>6kg a 20kg</strong>", imagem: "imagens/saco-lixo-100l.png", descricao: "Sacos de lixo de 100 litros em fardos com 100 unidades. Capacidade de carga: Médio suporta até 6kg, Pesado suporta até 10kg e Extra Reforçado suporta até 20kg.", variantes: [{ rotulo: "Comercial • 75x90 • c/ 100 • Peso fardo: 1,5kg • Suporta até 4kg", preco: 36.30, imagem: "imagens/SACO DE LIXO.png" }, { rotulo: "Médio • 75x90 • c/ 100 • Peso fardo: 2kg • Suporta até 6kg", preco: 47.90, imagem: "imagens/SACO DE LIXO.png" }, { rotulo: "Pesado • 75x90 • c/ 100 • Peso fardo: 3kg • Suporta até 10kg", preco: 72.60, imagem: "imagens/SACO DE LIXO.png" }] },
+      { id: 37, nome: "Saco de Lixo 200 Litros", categoria: "Sacos de lixo", destaques: ["Mais Vendidos", "Melhores Produtos"], preco: 0, tipoVariante: "Linha / Resistência", ocultarVariantesNoCard: true, resumoCard: "4 opções (Pesado e Reforçado) • Suporta <strong>10kg a 20kg</strong>", imagem: "imagens/saco-lixo-200l.jpg", descricao: "Sacos de lixo de 200 litros com 100 unidades por fardo, indicados para alto volume, comércios e condomínios. Versões Pesado suportam até 10kg e Extra Reforçado suportam até 20kg.", variantes: [{ rotulo: "Comercial • 90x110 • c/ 100 • Peso fardo: 1.5kg • Suporta até 4kg", preco: 48.40, imagem: "imagens/SACO DE LIXO.png" }, { rotulo: "Médio • 90x110 • c/ 100 • Peso fardo: 3kg • Suporta até 6kg", preco: 72.90, imagem: "imagens/SACO DE LIXO.png" }, { rotulo: "Pesado • 90x110 • c/ 100 • Peso fardo: 4kg • Suporta até 10kg", preco: 96.80, imagem: "imagens/SACO DE LIXO.png" }] },
+      { id: 38, nome: "Saco de Lixo 240 Litros", categoria: "Sacos de lixo", destaques: ["Melhores Produtos"], preco: 0, tipoVariante: "Resistência / Medida", ocultarVariantesNoCard: true, resumoCard: "Suporta até <strong>30kg</strong> • 2 opções • c/ 50 un.", imagem: "imagens/saco-lixo-240l.jpg", descricao: "Sacos de lixo reforçados de 240 litros com 50 unidades por fardo, ideais para coletores de 240L. Suporta até 30kg.", variantes: [{ rotulo: "Pesado • 117x120 • c/ 50 • Peso fardo: 3kg • Suporta até 10kg", preco: 72.60, imagem: "imagens/SACO DE LIXO.png" }, { rotulo: "Extra • 117x120 • c/ 50 • Peso fardo: 4kg • Suporta até 30kg", preco: 96.80, imagem: "imagens/SACO DE LIXO.png" }] },
+      { id: 39, nome: "Saco de Lixo 300 Litros", categoria: "Sacos de lixo", destaques: ["Melhores Produtos"], preco: 0, tipoVariante: "Resistência / Medida", ocultarVariantesNoCard: true, resumoCard: "Suporta até <strong>30kg</strong> • 2 opções • c/ 50 un.", imagem: "imagens/saco-lixo-300l.jpg", descricao: "Sacos de lixo de grande capacidade (300 litros) com 50 unidades por fardo para coleta pesada. Suporta até 30kg.", variantes: [{ rotulo: "Pesado • 117x130 • c/ 50 • Peso fardo: 3kg • Suporta até 10kg", preco: 72.60, imagem: "imagens/SACO DE LIXO.png" }, { rotulo: "Extra • 117x130 • c/ 50 • Peso fardo: 4kg • Suporta até 30kg", preco: 96.80, imagem: "imagens/SACO DE LIXO.png" }] },
+      { id: 40, nome: "Pedra Sanitária Sany", categoria: "Banheiro", destaques: ["Ofertas"], preco: 2.14, imagem: "imagens/pedra sanitaria sanil.jpg", descricao: "Pedra sanitária Sany para manter o vaso sanitário perfumado e higienizado a cada descarga." },
+      { id: 41, nome: "Pacote de Naftalina", categoria: "Banheiro", destaques: ["Ofertas"], preco: 5.28, imagem: "imagens/naftalina.jpg", descricao: "Pacote de naftalina indicado para proteção de gavetas, armários e ambientes fechados." }
+    ];
+    const telefone = "5521974430299";
+    const PEDIDO_MINIMO = 150;
+    let categoriaAtual = "Todos";
+    let tempoAviso;
+    const variantesSelecionadas = {};
+    produtos.forEach(p => {
+      variantesSelecionadas[p.id] = 0;
+    });
+    function alternarDropdownCategorias(evento) {
+      evento.stopPropagation();
+      const drop = document.getElementById("dropdownCategorias");
+      const btn = drop.querySelector(".btn-dropdown-cat");
+      const vaiAbrir = !drop.classList.contains("aberta");
+      drop.classList.toggle("aberta", vaiAbrir);
+      btn.setAttribute("aria-expanded", vaiAbrir ? "true" : "false");
+      if (vaiAbrir) {
+        posicionarDropdownMobile();
+      }
+    }
+    function fecharDropdownCategorias() {
+      const drop = document.getElementById("dropdownCategorias");
+      if (!drop) return;
+      drop.classList.remove("aberta");
+      const btn = drop.querySelector(".btn-dropdown-cat");
+      if (btn) btn.setAttribute("aria-expanded", "false");
+    }
+    document.addEventListener("click", evento => {
+      const drop = document.getElementById("dropdownCategorias");
+      if (drop && !drop.contains(evento.target)) {
+        fecharDropdownCategorias();
+      }
+    });
+    window.addEventListener("resize", () => {
+      const drop = document.getElementById("dropdownCategorias");
+      if (drop && drop.classList.contains("aberta")) {
+        posicionarDropdownMobile();
+      }
+    });
+    function obterVarianteAtiva(produto) {
+      if (Array.isArray(produto.variantes) && produto.variantes.length > 0) {
+        const idx = variantesSelecionadas[produto.id] ?? 0;
+        return produto.variantes[idx] || produto.variantes[0];
+      }
+      return { rotulo: null, imagem: produto.imagem };
+    }
+    function obterPrecoAtivo(produto) {
+      const variante = obterVarianteAtiva(produto);
+      return Number(variante.preco ?? produto.preco ?? 0);
+    }
+    function obterNomeCompleto(produto) {
+      const variante = obterVarianteAtiva(produto);
+      return variante.rotulo ? `${produto.nome} (${variante.rotulo})` : produto.nome;
+    }
+    let carrinho = JSON.parse(localStorage.getItem("hastax_carrinho")) || [];
+    function salvarCarrinho() {
+      localStorage.setItem("hastax_carrinho", JSON.stringify(carrinho));
+    }
+    function dinheiro(valor) {
+      return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+    function normalizarTexto(texto) {
+      return texto.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    }
+    function produtoCombinaFiltro(produto, filtro) {
+      if (filtro === "Todos") return true;
+      if (Array.isArray(produto.destaques) && produto.destaques.includes(filtro)) return true;
+      return produto.categoria === filtro;
+    }
+    function atualizarBarraFiltroAtivo() {
+      const barra = document.getElementById("barraFiltroAtivo");
+      const texto = document.getElementById("textoFiltroAtivo");
+      if (categoriaAtual === "Todos") {
+        barra.classList.remove("visivel");
+      } else {
+        texto.textContent = categoriaAtual;
+        barra.classList.add("visivel");
+      }
+    }
+    function mostrarCatalogoPrincipal() {
+      document.getElementById("telaPedido").style.display = "none";
+      document.getElementById("detalhesProduto").style.display = "none";
+      document.getElementById("painelBanners").style.display = "block";
+      document.getElementById("faixaEntregaAviso").style.display = "flex";
+      document.getElementById("produtos").style.display = "grid";
+      atualizarBarraFiltroAtivo();
+      atualizarBarraFlutuante();
+    }
+    function abrirTelaPedido(focarEnderecoCampo = false) {
+      fecharDropdownCategorias();
+      document.getElementById("painelBanners").style.display = "none";
+      document.getElementById("faixaEntregaAviso").style.display = "none";
+      document.getElementById("barraFiltroAtivo").classList.remove("visivel");
+      document.getElementById("produtos").style.display = "none";
+      document.getElementById("detalhesProduto").style.display = "none";
+      document.getElementById("telaPedido").style.display = "block";
+      document.getElementById("barraFlutuante").classList.remove("visivel");
+      mostrarCarrinho();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (focarEnderecoCampo) {
+        setTimeout(() => {
+          const campo = document.getElementById("enderecoCliente");
+          if (campo) campo.focus();
+        }, 350);
+      }
+    }
+    function fecharTelaPedido() {
+      mostrarCatalogoPrincipal();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    function resetarInicio() {
+      fecharDropdownCategorias();
+      categoriaAtual = "Todos";
+      document.getElementById("busca").value = "";
+      document.getElementById("btnLimparBusca").style.display = "none";
+      mostrarCatalogoPrincipal();
+      mostrarCategorias();
+      mostrarProdutos();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    function mostrarCategorias() {
+      const categoriasUnicas = [...new Set(produtos.map(p => p.categoria))];
+      categoriasUnicas.sort((a, b) => {
+        if (a === "Sacos de lixo") return -1;
+        if (b === "Sacos de lixo") return 1;
+        return 0;
+      });
+      const categorias = ["Todos", ...categoriasUnicas];
+      const lista = document.getElementById("listaDropdownCategorias");
+      lista.innerHTML = categorias.map(categoria => `
+        <button
+          type="button"
+          role="menuitem"
+          data-categoria="${categoria.replace(/"/g, "&quot;")}"
+          class="dropdown-item ${categoria === categoriaAtual ? "ativo" : ""}"
+        >
+          <span>${categoria}</span>
+          <span class="seta-dir">›</span>
+        </button>
+      `).join("");
+      lista.querySelectorAll(".dropdown-item").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selecionarCategoria(btn.dataset.categoria);
+        });
+      });
+      document.querySelectorAll("#menuTopo button[data-cat]").forEach(btn => {
+        btn.classList.toggle("ativo", btn.dataset.cat === categoriaAtual);
+      });
+    }
+    function selecionarCategoria(categoria) {
+      categoriaAtual = categoria;
+      fecharDropdownCategorias();
+      mostrarCatalogoPrincipal();
+      mostrarCategorias();
+      mostrarProdutos();
+      document.getElementById("produtos").scrollIntoView({ behavior: "smooth" });
+    }
+    function irParaCategoriaBanner(categoria) {
+      const categoriaExiste = produtos.some(produto => produto.categoria === categoria);
+      if (!categoriaExiste) {
+        alert("Essa categoria ainda não está disponível no catálogo.");
+        return;
+      }
+      const campoBusca = document.getElementById("busca");
+      if (campoBusca) campoBusca.value = "";
+      const botaoLimpar = document.getElementById("btnLimparBusca");
+      if (botaoLimpar) botaoLimpar.style.display = "none";
+      fecharDropdownCategorias();
+      categoriaAtual = categoria;
+      mostrarCatalogoPrincipal();
+      mostrarCategorias();
+      mostrarProdutos();
+      const areaProdutos = document.getElementById("produtos");
+      if (areaProdutos) {
+        areaProdutos.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+    function limparBusca() {
+      const campo = document.getElementById("busca");
+      campo.value = "";
+      document.getElementById("btnLimparBusca").style.display = "none";
+      mostrarProdutos();
+      campo.focus();
+    }
+    function renderizarVariantesHTML(produto, contexto = "card") {
+      if (!Array.isArray(produto.variantes) || produto.variantes.length === 0) {
+        return "";
+      }
+      if (contexto === "card" && produto.ocultarVariantesNoCard) {
+        return `
+          <div class="resumo-opcoes-card" onclick="abrirDetalhes(${produto.id})" style="cursor: pointer;">
+            ${produto.resumoCard || "Clique para escolher o modelo e ver especificações"}
+          </div>
+        `;
+      }
+      const idxAtivo = variantesSelecionadas[produto.id] ?? 0;
+      const varianteAtiva = produto.variantes[idxAtivo] || produto.variantes[0];
+      const titulo = produto.tipoVariante || "Opção";
+      return `
+        <div class="variantes-box" onclick="event.stopPropagation()">
+          <span class="variantes-titulo">${titulo}: <span id="rotulo-var-${contexto}-${produto.id}">${varianteAtiva.rotulo}</span></span>
+          <div class="variantes-opcoes">
+            ${produto.variantes.map((v, idx) => `
+              <button
+                type="button"
+                class="btn-variante ${idx === idxAtivo ? "ativa" : ""}"
+                onclick="selecionarVariante(${produto.id}, ${idx})"
+              >
+                ${v.rotulo}
+              </button>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+    function selecionarVariante(produtoId, indice) {
+      const produto = produtos.find(p => p.id === produtoId);
+      if (!produto || !Array.isArray(produto.variantes)) return;
+      variantesSelecionadas[produtoId] = indice;
+      const variante = produto.variantes[indice];
+      const imgCard = document.getElementById(`img-card-${produtoId}`);
+      const rotuloCard = document.getElementById(`rotulo-var-card-${produtoId}`);
+      if (imgCard) {
+        imgCard.src = variante.imagem;
+        imgCard.alt = `${produto.nome} - ${variante.rotulo}`;
+      }
+      if (rotuloCard) {
+        rotuloCard.textContent = variante.rotulo;
+      }
+      const imgDetalhe = document.getElementById(`img-detalhe-${produtoId}`);
+      const rotuloDetalhe = document.getElementById(`rotulo-var-detalhe-${produtoId}`);
+      if (imgDetalhe) {
+        imgDetalhe.src = variante.imagem;
+        imgDetalhe.alt = `${produto.nome} - ${variante.rotulo}`;
+      }
+      if (rotuloDetalhe) {
+        rotuloDetalhe.textContent = variante.rotulo;
+      }
+      document.querySelectorAll(`[data-produto-preco="${produtoId}"]`).forEach(elemento => {
+        elemento.textContent = dinheiro(obterPrecoAtivo(produto));
+      });
+      document.querySelectorAll(`[data-produto-variantes="${produtoId}"]`).forEach(container => {
+        container.querySelectorAll(".btn-variante").forEach((btn, idx) => {
+          btn.classList.toggle("ativa", idx === indice);
+        });
+      });
+    }
+    function mostrarProdutos() {
+      const termoBusca = document.getElementById("busca").value;
+      document.getElementById("btnLimparBusca").style.display = termoBusca ? "block" : "none";
+      const buscaNormalizada = normalizarTexto(termoBusca);
+      const filtrados = produtos.filter(produto => {
+        const combinaCategoria = produtoCombinaFiltro(produto, categoriaAtual);
+        const textoVariantes = Array.isArray(produto.variantes)
+          ? produto.variantes.map(v => v.rotulo).join(" ")
+          : "";
+        const combinaBusca = normalizarTexto(`${produto.nome} ${textoVariantes}`).includes(buscaNormalizada);
+        return combinaCategoria && combinaBusca;
+      });
+      filtrados.sort((a, b) => {
+        const aPrioritario = a.categoria === "Sacos de lixo" ? 0 : 1;
+        const bPrioritario = b.categoria === "Sacos de lixo" ? 0 : 1;
+        return aPrioritario - bPrioritario;
+      });
+      const area = document.getElementById("produtos");
+      if (filtrados.length === 0) {
+        area.innerHTML = `
+          <div style="grid-column: 1 / -1; text-align: center; padding: 30px; background: white; border-radius: 14px;">
+            <p style="font-size: 18px; margin-bottom: 12px;">Nenhum produto encontrado com "${termoBusca}".</p>
+            <button type="button" onclick="limparBusca()" style="padding: 12px 20px; background: #176b45; color: white; border: none; border-radius: 8px; font-size: 16px; cursor: pointer;">
+              Mostrar todos os produtos
+            </button>
+          </div>
+        `;
+        return;
+      }
+      area.innerHTML = filtrados.map(produto => {
+        const variante = obterVarianteAtiva(produto);
+        const botaoPrincipal = produto.ocultarVariantesNoCard
+          ? `<button type="button" class="btn-add" onclick="abrirDetalhes(${produto.id})">Escolher modelo</button>`
+          : `<button type="button" class="btn-add" onclick="adicionarCarrinho(${produto.id})">+ Adicionar ao pedido</button>`;
+        return `
+          <article class="produto" data-produto-variantes="${produto.id}">
+            <div>
+              <span class="badge-categoria">${produto.categoria}</span>
+              <img
+                id="img-card-${produto.id}"
+                src="${variante.imagem}"
+                alt="${produto.nome}"
+                onclick="abrirDetalhes(${produto.id})"
+                style="cursor: pointer;"
+                onerror="this.onerror=null; this.src='https://placehold.co/400x400/edf5f0/176b45?text=HASTAX';"
+              >
+              <h3 onclick="abrirDetalhes(${produto.id})" style="cursor: pointer;">
+                ${produto.nome}
+              </h3>
+              ${renderizarVariantesHTML(produto, "card")}
+            </div>
+            <div>
+              <p class="preco" data-produto-preco="${produto.id}">${dinheiro(obterPrecoAtivo(produto))}</p>
+              ${botaoPrincipal}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+    function abrirDetalhes(id) {
+      fecharDropdownCategorias();
+      const produto = produtos.find(p => p.id === id);
+      if (!produto) return;
+      const variante = obterVarianteAtiva(produto);
+      document.getElementById("telaPedido").style.display = "none";
+      document.getElementById("painelBanners").style.display = "none";
+      document.getElementById("barraFiltroAtivo").classList.remove("visivel");
+      document.getElementById("produtos").style.display = "none";
+      document.getElementById("detalhesProduto").style.display = "block";
+      document.getElementById("conteudoDetalhes").innerHTML = `
+        <div class="detalhe-card" data-produto-variantes="${produto.id}">
+          <img
+            id="img-detalhe-${produto.id}"
+            src="${variante.imagem}"
+            alt="${produto.nome}"
+            onerror="this.onerror=null; this.src='https://placehold.co/400x400/edf5f0/176b45?text=HASTAX';"
+          >
+          <div class="detalhe-info">
+            <span class="badge-categoria">${produto.categoria}</span>
+            <h2>${produto.nome}</h2>
+            <p class="preco" data-produto-preco="${produto.id}">${dinheiro(obterPrecoAtivo(produto))}</p>
+            ${renderizarVariantesHTML(produto, "detalhe")}
+            <p class="descricao">
+              ${produto.descricao || "Descrição deste produto em breve."}
+            </p>
+            <button type="button" class="btn-adicionar-detalhe" onclick="adicionarCarrinho(${produto.id})">
+              + Adicionar ao pedido
+            </button>
+          </div>
+        </div>
+      `;
+      const relacionados = produtos
+        .filter(p => p.id !== produto.id && p.categoria === produto.categoria)
+        .slice(0, 4);
+      const areaRelacionados = document.getElementById("produtosRelacionados");
+      if (relacionados.length === 0) {
+        areaRelacionados.innerHTML = '<p class="vazio">Em breve teremos produtos relacionados.</p>';
+      } else {
+        areaRelacionados.innerHTML = relacionados.map(p => {
+          const varRel = obterVarianteAtiva(p);
+          return `
+            <article class="produto" data-produto-variantes="${p.id}">
+              <div>
+                <img
+                  id="img-card-${p.id}"
+                  src="${varRel.imagem}"
+                  alt="${p.nome}"
+                  onclick="abrirDetalhes(${p.id})"
+                  style="cursor: pointer;"
+                  onerror="this.onerror=null; this.src='https://placehold.co/400x400/edf5f0/176b45?text=HASTAX';"
+                >
+                <h3 onclick="abrirDetalhes(${p.id})" style="cursor: pointer;">
+                  ${p.nome}
+                </h3>
+                ${renderizarVariantesHTML(p, "card")}
+              </div>
+              <div>
+                <p class="preco" data-produto-preco="${p.id}">${dinheiro(obterPrecoAtivo(p))}</p>
+                <button type="button" class="btn-add" onclick="abrirDetalhes(${p.id})">
+                  Ver produto
+                </button>
+                ${p.ocultarVariantesNoCard ? "" : `
+                  <button type="button" class="btn-add" onclick="adicionarCarrinho(${p.id})" style="margin-top: 8px;">
+                    + Adicionar ao pedido
+                  </button>
+                `}
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    function fecharDetalhes() {
+      mostrarCatalogoPrincipal();
+      mostrarProdutos();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    function adicionarCarrinho(id) {
+      const produto = produtos.find(p => p.id === id);
+      if (!produto) return;
+      const variante = obterVarianteAtiva(produto);
+      const chaveItem = variante.rotulo ? `${produto.id}__${variante.rotulo}` : `${produto.id}`;
+      const nomeCompleto = obterNomeCompleto(produto);
+      const item = carrinho.find(p => p.chave === chaveItem);
+      if (item) {
+        item.quantidade++;
+      } else {
+        carrinho.push({
+          chave: chaveItem,
+          id: produto.id,
+          nome: nomeCompleto,
+          preco: obterPrecoAtivo(produto),
+          imagem: variante.imagem,
+          quantidade: 1
+        });
+      }
+      salvarCarrinho();
+      mostrarCarrinho();
+      const aviso = document.getElementById("avisoCarrinho");
+      aviso.textContent = `✔ ${nomeCompleto} adicionado!`;
+      aviso.classList.add("mostrar");
+      clearTimeout(tempoAviso);
+      tempoAviso = setTimeout(() => {
+        aviso.classList.remove("mostrar");
+      }, 2500);
+    }
+    function alterarQuantidade(chave, valor) {
+      const item = carrinho.find(p => p.chave === chave);
+      if (!item) return;
+      item.quantidade += valor;
+      if (item.quantidade <= 0) {
+        carrinho = carrinho.filter(p => p.chave !== chave);
+      }
+      salvarCarrinho();
+      mostrarCarrinho();
+    }
+    function removerProduto(chave) {
+      carrinho = carrinho.filter(item => item.chave !== chave);
+      salvarCarrinho();
+      mostrarCarrinho();
+    }
+    function limparCarrinho() {
+      if (confirm("Deseja remover todos os itens do seu pedido?")) {
+        carrinho = [];
+        salvarCarrinho();
+        mostrarCarrinho();
+      }
+    }
+    function atualizarBarraFlutuante() {
+      const barraFlutuante = document.getElementById("barraFlutuante");
+      const naTelaPedido = document.getElementById("telaPedido").style.display === "block";
+      if (carrinho.length > 0 && !naTelaPedido) {
+        barraFlutuante.classList.add("visivel");
+      } else {
+        barraFlutuante.classList.remove("visivel");
+      }
+    }
+    function mostrarCarrinho() {
+      const area = document.getElementById("itensCarrinho");
+      const btnLimpar = document.getElementById("btnLimparCarrinho");
+      if (carrinho.length === 0) {
+        area.innerHTML = '<p class="vazio">Seu pedido está vazio. Escolha os produtos no catálogo.</p>';
+        btnLimpar.style.display = "none";
+      } else {
+        btnLimpar.style.display = "inline-block";
+        area.innerHTML = carrinho.map(item => `
+          <div class="item-carrinho">
+            <div class="info-item">
+              <strong class="nome-item">${item.nome}</strong>
+              <p>Unitário: ${dinheiro(item.preco)} • Subtotal: <strong style="color:#176b45">${dinheiro(item.preco * item.quantidade)}</strong></p>
+              <div class="controles-quantidade">
+                <button type="button" onclick="alterarQuantidade('${item.chave}', -1)" aria-label="Diminuir quantidade de ${item.nome}">−</button>
+                <strong>${item.quantidade}</strong>
+                <button type="button" onclick="alterarQuantidade('${item.chave}', 1)" aria-label="Aumentar quantidade de ${item.nome}">+</button>
+              </div>
+            </div>
+            <button type="button" class="remover-item" onclick="removerProduto('${item.chave}')">
+              🗑 Remover
+            </button>
+          </div>
+        `).join("");
+      }
+      const totalValor = carrinho.reduce((soma, item) => soma + item.preco * item.quantidade, 0);
+      const totalItens = carrinho.reduce((soma, item) => soma + item.quantidade, 0);
+      document.getElementById("total").textContent = dinheiro(totalValor);
+      document.getElementById("contadorTopo").textContent = totalItens;
+      document.getElementById("resumoFlutuante").textContent =
+        `🛒 ${totalItens} ${totalItens === 1 ? "item" : "itens"} • ${dinheiro(totalValor)}`;
+
+      // Validação e barra de progresso do pedido mínimo de R$ 150,00
+      const statusMinimo = document.getElementById("statusPedidoMinimo");
+      const btnWhats = document.getElementById("btnEnviarWhats");
+      const acaoFlutuante = document.getElementById("acaoFlutuante");
+      const falta = Math.max(0, PEDIDO_MINIMO - totalValor);
+      const percentual = Math.min(100, (totalValor / PEDIDO_MINIMO) * 100);
+
+      if (totalValor >= PEDIDO_MINIMO) {
+        statusMinimo.className = "box-pedido-minimo atingido";
+        statusMinimo.innerHTML = `✅ Pedido mínimo de <strong>${dinheiro(PEDIDO_MINIMO)}</strong> atingido! Já pode enviar seu pedido.`;
+        btnWhats.disabled = false;
+        btnWhats.textContent = "✅ Enviar pedido pelo WhatsApp";
+        acaoFlutuante.textContent = "Finalizar Pedido →";
+      } else {
+        statusMinimo.className = "box-pedido-minimo";
+        statusMinimo.innerHTML = `
+          ⚠️ O pedido mínimo é <strong>${dinheiro(PEDIDO_MINIMO)}</strong>. Faltam <strong>${dinheiro(falta)}</strong> para liberar o envio.
+          <div class="barra-progresso-bg">
+            <div class="barra-progresso-fill" style="width: ${percentual}%"></div>
+          </div>
+        `;
+        btnWhats.disabled = true;
+        btnWhats.textContent = totalValor === 0
+          ? `Pedido mínimo: ${dinheiro(PEDIDO_MINIMO)}`
+          : `Faltam ${dinheiro(falta)} (Mín. ${dinheiro(PEDIDO_MINIMO)})`;
+        acaoFlutuante.textContent = `Faltam ${dinheiro(falta)} →`;
+      }
+
+      atualizarBarraFlutuante();
+    }
+    function verificarTroco() {
+      const pagamento = document.getElementById("pagamentoCliente").value;
+      document.getElementById("areaTroco").style.display = pagamento === "Dinheiro" ? "block" : "none";
+    }
+    function atualizarEnderecoTopo() {
+      const nome = document.getElementById("nomeCliente").value.trim();
+      const endereco = document.getElementById("enderecoCliente").value.trim();
+      document.getElementById("topoSaudacao").textContent = nome ? `Enviar para ${nome.split(" ")[0]}` : "Enviar para";
+      document.getElementById("topoEnderecoTexto").textContent = endereco || "Informe seu endereço";
+    }
+    function carregarDadosCliente() {
+      document.getElementById("nomeCliente").value = localStorage.getItem("hastax_nome") || "";
+      document.getElementById("enderecoCliente").value = localStorage.getItem("hastax_endereco") || "";
+      document.getElementById("complementoCliente").value = localStorage.getItem("hastax_complemento") || "";
+      atualizarEnderecoTopo();
+    }
+    async function enviarCopiaPorEmail(dadosPedido) {
+      try {
+        await emailjs.send("SEU_SERVICE_ID", "SEU_TEMPLATE_ID", dadosPedido);
+        console.log("Cópia interna do pedido enviada por e-mail.");
+      } catch (erro) {
+        console.error("Não foi possível enviar a cópia por e-mail:", erro);
+      }
+    }
+    function enviarWhatsApp() {
+      if (carrinho.length === 0) {
+        alert("Seu pedido está vazio. Adicione pelo menos um produto antes de enviar.");
+        fecharTelaPedido();
+        return;
+      }
+      const total = carrinho.reduce((soma, item) => soma + item.preco * item.quantidade, 0);
+      if (total < PEDIDO_MINIMO) {
+        const falta = PEDIDO_MINIMO - total;
+        alert(`O pedido mínimo é de ${dinheiro(PEDIDO_MINIMO)}. Faltam ${dinheiro(falta)} para finalizar seu pedido.`);
+        return;
+      }
+      const campoNome = document.getElementById("nomeCliente");
+      const campoEndereco = document.getElementById("enderecoCliente");
+      const nome = campoNome.value.trim();
+      const endereco = campoEndereco.value.trim();
+      const complemento = document.getElementById("complementoCliente").value.trim();
+      const pagamento = document.getElementById("pagamentoCliente").value;
+      const troco = document.getElementById("trocoCliente").value.trim();
+      document.getElementById("erroNome").style.display = nome ? "none" : "block";
+      document.getElementById("erroEndereco").style.display = endereco ? "none" : "block";
+      if (!nome) {
+        campoNome.focus();
+        return;
+      }
+      if (!endereco) {
+        campoEndereco.focus();
+        return;
+      }
+      localStorage.setItem("hastax_nome", nome);
+      localStorage.setItem("hastax_endereco", endereco);
+      localStorage.setItem("hastax_complemento", complemento);
+      let mensagem = "*🛒 NOVO PEDIDO - HASTAX*\n\n";
+      mensagem += `*👤 Cliente:* ${nome}\n`;
+      mensagem += `*📍 Endereço:* ${endereco}\n`;
+      if (complemento) mensagem += `*🏠 Complemento:* ${complemento}\n`;
+      mensagem += `*💳 Pagamento:* ${pagamento}\n`;
+      if (pagamento === "Dinheiro" && troco) mensagem += `*💵 Troco:* ${troco}\n`;
+      mensagem += "\n*📦 ITENS DO PEDIDO:*\n";
+      carrinho.forEach(item => {
+        mensagem += `• ${item.quantidade}x ${item.nome} — ${dinheiro(item.preco * item.quantidade)}\n`;
+      });
+      mensagem += `\n*💰 TOTAL PRODUTOS: ${dinheiro(total)}*\n`;
+      mensagem += `_(Cliente ciente: entregas fora de Niterói têm frete a consultar)_\n\nAguardo a confirmação do pedido e condições de entrega!`;
+      const url = `https://wa.me/${telefone}?text=${encodeURIComponent(mensagem)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+      const itensEmail = carrinho.map(item =>
+        `${item.quantidade}x ${item.nome} — ${dinheiro(item.preco * item.quantidade)}`
+      ).join("\n");
+      const dadosPedido = {
+        cliente: nome,
+        endereco: endereco,
+        complemento: complemento || "Não informado",
+        pagamento: pagamento,
+        troco: (pagamento === "Dinheiro" && troco) ? troco : "Não se aplica",
+        pedido: itensEmail,
+        total: dinheiro(total),
+        mensagem_completa: mensagem.replace(/\*/g, "")
+      };
+      enviarCopiaPorEmail(dadosPedido);
+    }
+    document.getElementById("busca").addEventListener("input", () => {
+      if (document.getElementById("detalhesProduto").style.display === "block" ||
+          document.getElementById("telaPedido").style.display === "block") {
+        mostrarCatalogoPrincipal();
+      }
+      mostrarProdutos();
+    });
+    iniciarBanners();
+    carregarDadosCliente();
+    mostrarCategorias();
+    mostrarProdutos();
+    mostrarCarrinho();
+  </script>
+</body>
+</html>
